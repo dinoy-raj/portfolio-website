@@ -17,7 +17,7 @@ Contact: dinoykraj@gmail.com
 
 - [Dino Minimalist Launcher](https://play.google.com/store/apps/details?id=com.dino.simple): a minimalist, text-based Android launcher to reduce screen time. Website: https://minimalistlauncher.com
 - [Nano Prompt Ground](https://play.google.com/store/apps/details?id=com.dino.nanoplayground): prompt Gemini Nano offline on an Android phone. Source: https://github.com/dinoy-raj/gemini-nano-playground
-- [All apps on Google Play](https://play.google.com/store/apps/dev?id=8799251775499093729): also Focus (pomodoro timer), Habbit Tracker, Reel Blocker, App Blocker, Mindful Pause, Notification Blocker, Count down, Meetings, Timeline Calendar, Link Manager and Dynamic Island (in progress).
+- [All apps on Google Play](https://play.google.com/store/apps/dev?id=8799251775499093729): also Chain Reaction (retro strategy game, https://dinoyraj.com/chainreaction), Focus (pomodoro timer), Habbit Tracker, Reel Blocker, App Blocker, Mindful Pause, Notification Blocker, Count down, Meetings, Timeline Calendar, Link Manager and Dynamic Island (in progress).
 
 ## Services
 

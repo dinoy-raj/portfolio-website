@@ -27,6 +27,12 @@ window.__boot = function () {
       tags: ['Gemini Nano', 'ML Kit Prompt API', 'On-device AI'],
       shots: ['Prompt anything', 'Gemini Nano, right on your phone', 'See the speed of every answer'],
       links: [['Google Play', PLAY('com.dino.nanoplayground')], ['Source', 'https://github.com/dinoy-raj/gemini-nano-playground']] },
+    { id: 'chain', name: 'Chain Reaction', store: 'Retro strategy game', bg: '#0b0c14',
+      desc: 'A retro arcade strategy game for 2 to 8 players. Take turns dropping orbs on a grid: when a cell fills up it bursts into its neighbours, turns them your colour and can set off a chain of bursts across the board. Wipe out every rival to win.',
+      seo: 'Chain Reaction is a retro arcade strategy game for Android: 2 to 8 players, humans or CPU, drop orbs and set off chain reactions, with 24 themes, offline and no ads.',
+      tags: ['2 to 8 players', 'CPU rivals', '24 themes', 'Offline'],
+      alt: ['Chain Reaction: Retro Orbs'],
+      shots: ['Set off a chain reaction', '24 themes out of this world', 'Can\'t choose? Spin the Lucky Roll'] },
     { id: 'focus', name: 'Focus', store: 'Pomodoro timer', bg: '#0f4d3a',
       desc: 'A calm, distraction-free pomodoro timer. Plan your focus sessions, keep them on schedule, and see where your time goes, from the app, your home screen, the notification shade or a dynamic island around your camera.',
       seo: 'A calm pomodoro timer for Android: plan focus sessions, keep them on schedule and see where your time goes, from the app, widgets or a dynamic island.',
@@ -117,6 +123,17 @@ window.__boot = function () {
       ],
       perms: [],
       net: 'Prompts and answers never leave your phone. The Gemini Nano model itself is downloaded and updated by Android (Google AICore), not by this app.' },
+    chain: { slug: 'chainreaction',
+      features: [
+        ['bubble_chart', 'Chain reactions', 'A cell bursts when it is full, captures its neighbours, and those can burst too. One move can flip the whole board.'],
+        ['groups', '2 to 8 players', 'Pass and play on one device. Make any seat a human or a CPU rival, on a quick 6 × 9 or a big 10 × 15 board.'],
+        ['palette', '24 themes', 'Each theme restyles the board, the orbs, the fonts and the screen effects, from an arcade CRT to ringed planets and chrome pinballs.'],
+        ['casino', 'Lucky Roll', 'Can\'t choose? A slot machine picks your next theme.'],
+        ['school', 'Learn it in a minute', 'A seven-step tutorial with three small boards to play on.'],
+        ['devices', 'Every screen and input', 'Phones, tablets, foldables and Chromebooks, with touch, mouse, keyboard or a gamepad. Your match is saved after every move.'],
+      ],
+      perms: [['Vibration', 'for haptic feedback during play. You can turn it off in Settings'], ['Google Play Billing', 'only if you buy one of the two optional premium themes']],
+      net: 'Your matches, player names and settings are stored only on your phone. The game plays fully offline and goes online only to talk to Google Play about the optional premium themes.' },
     focus: { slug: 'focus',
       features: [
         ['timer', 'Pomodoro timer', 'Focus and break sessions that keep to schedule, with a calm, distraction-free timer screen.'],
@@ -1402,6 +1419,23 @@ window.__boot = function () {
 
   /* App-specific privacy policies that replace the shared template. intro sits above the numbered sections; date overrides LEGAL_DATE. */
   const PRIVACY = {
+    chain: {
+      date: '28 November 2026',
+      intro: `This Privacy Policy explains how Chain Reaction (the “Game”), published on Google Play by ${DEV} (“we”, “us”, “our”), handles information. In short: the Game runs on your device, needs no account, and has no ads, analytics or tracking. We do not collect, sell or share your personal data.`,
+      sections: [
+        ['Information stored on your device', 'The Game stores the following locally on your device:', ['the match in progress, so you can continue it later;', 'the player names you enter;', 'your settings, such as the selected theme, sound, vibration and whether you have finished the tutorial;', 'a cached list of the premium themes you own.'], 'We never receive this data. It does not leave your device except through Android backup (Section 3), which you control.'],
+        ['We do not collect', ['No account, sign-in, name, email address or phone number.', 'No analytics, crash reporting, advertising SDKs or advertising IDs.', 'No location, contacts, photos, camera, microphone or files.', 'No selling or sharing of personal data with advertisers or data brokers.'], 'Player names are only labels for the turn banner and scores. They stay on your device.'],
+        ['Android backup', `The Game supports Android's built-in backup and device-to-device transfer. If backup is turned on, Android may include the Game's settings file (the items in Section 1) in a backup to your own Google account, so it can be restored on a new device. That backup is handled by Google under Google's Privacy Policy (${GOOGLE_PRIVACY}). We cannot access it.`],
+        ['Purchases (premium themes)', 'Two themes, Amber Terminal and Synthwave, are optional one-time in-app purchases. If you view or buy them:', [`Google Play Billing processes the purchase and handles your payment details. We never see your card, bank or UPI details. See Google's Privacy Policy (${GOOGLE_PRIVACY}).`, 'The Game asks Google Play which themes you own and their local prices, on launch and when you return to it, so purchases are restored on a new device and refunds are honoured. This check happens between the Game and Google Play on your device. We do not run a server, and no purchase information is sent to us.'], 'Apart from these Google Play checks, the Game works fully offline.'],
+        ['Permissions', ['Vibrate: haptic feedback when you play. You can turn it off with Vibration in the Game\'s Settings.', 'Google Play Billing (and the network access it needs): showing prices and handling the optional theme purchases.'], 'The Game does not ask for any runtime (dangerous) permissions.'],
+        ['Data retention and deletion', 'Your data stays on your device until you delete it. You can reset player names in Settings, or delete everything by clearing the Game\'s storage (Settings › Apps › Chain Reaction › Storage › Clear data) or by uninstalling it. Purchases stay linked to your Google account and can be restored after reinstalling. To remove a Google backup, manage it in your Google account\'s backup settings.'],
+        ['Security', 'Your data is protected by Android\'s app sandboxing and by your device\'s own security, such as your screen lock and encryption. Communication with Google Play is handled by Google Play services over encrypted connections.'],
+        ['Children', 'The Game is suitable for a general audience but is not directed at children under 13 (or the minimum age in your country). We do not knowingly collect personal information from anyone, including children. Purchases are made through Google Play, where parents can set up purchase approval with Google Family Link.'],
+        ['Your rights', 'Depending on where you live (for example under the GDPR in the EEA or UK, the CCPA/CPRA in California, or India\'s DPDP Act), you may have rights to access, correct, delete or restrict the processing of your personal data. Because we do not hold any of your data, these requests can be handled directly on your device as described in Section 6. For anything else, contact us and we will help. You may also have the right to complain to your local data protection authority.'],
+        ['Changes to this policy', 'If this policy changes, we will post the new version on this page and update the effective date. Significant changes will also be noted in the Game\'s release notes.'],
+        ['Contact', `Questions about this policy or your data? Write to ${EMAIL}.`],
+      ],
+    },
     habits: {
       date: '9 November 2026',
       intro: `This Privacy Policy explains how Habbit Tracker (the “App”), published by ${DEV} (“we”, “us”, “our”), handles information. In short: your habit data stays on your device. We do not collect it, we do not sell it, and the App has no ads, analytics or tracking.`,
@@ -1621,7 +1655,7 @@ window.__boot = function () {
   function routeHead(r) {
     const a = r.app, t = r.talk;
     if (r.page === 'all') return { path: '/apps', title: 'Android Apps by Dinoy Raj | Kotlin & Jetpack Compose',
-      desc: 'All ' + APPS.length + ' Android apps by Dinoy Raj, built in Kotlin and Jetpack Compose: a minimalist launcher, an offline Gemini Nano playground, a pomodoro timer and screen-time tools.' };
+      desc: 'All ' + APPS.length + ' Android apps by Dinoy Raj, built in Kotlin and Jetpack Compose: a minimalist launcher, an offline Gemini Nano playground, a retro strategy game, a pomodoro timer and screen-time tools.' };
     if (r.page === 'about') return { path: '/about', title: 'About Dinoy Raj | Android Developer & Speaker, India',
       desc: 'Dinoy Raj is a senior Android developer and speaker from Thiruvananthapuram, India, building apps in Kotlin and Jetpack Compose and speaking about on-device AI.' };
     if (r.page === 'talks') return { path: '/talks', title: 'Talks by Dinoy Raj | On-Device AI, Launchers & Agentic Android',
@@ -1653,7 +1687,7 @@ window.__boot = function () {
     sameAs: [LINKS.github, LINKS.linkedin, LINKS.play, LINKS.instagram, LINKS.x, LINKS.youtube, LINKS.medium, LINKS.sessionize, LINKS.linktree],
   };
   const WEBSITE = { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Dinoy Raj', alternateName: ['Dinoy', 'dinoyraj.com'], inLanguage: 'en', publisher: { '@id': SITE + '/#person' } };
-  const APP_CATEGORY = { nano: 'DeveloperApplication', habits: 'HealthApplication', mindful: 'HealthApplication', focus: 'ProductivityApplication', meetings: 'BusinessApplication', timeline: 'BusinessApplication', countdown: 'LifestyleApplication', links: 'ProductivityApplication' };
+  const APP_CATEGORY = { nano: 'DeveloperApplication', habits: 'HealthApplication', mindful: 'HealthApplication', focus: 'ProductivityApplication', meetings: 'BusinessApplication', timeline: 'BusinessApplication', countdown: 'LifestyleApplication', chain: 'GameApplication', links: 'ProductivityApplication' };
   const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: [['Dinoy Raj', '/'], ...list].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) });
   const appNode = a => ({
     '@type': 'MobileApplication', '@id': SITE + '/' + a.slug + '#app', name: a.name, alternateName: a.alt ? [a.store, ...a.alt] : a.store, url: SITE + '/' + a.slug, description: a.seo || a.desc,
