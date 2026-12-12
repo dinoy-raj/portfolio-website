@@ -4,6 +4,7 @@ window.__boot = function () {
   const E = window.Expressive;
   const NAME = 'Dinoy';
   const EMAIL = 'dinoykraj@gmail.com';
+  const APP_EMAIL = 'contact.dino.app@gmail.com'; // the developer email on the Google Play listings: app support and legal pages
 
   const SERVICES = [
     { name: 'Android Apps', shape: 'cookie9', icon: 'android', tone: 'primary-container', tags: ['Kotlin', 'Jetpack Compose', 'Play Store release'] },
@@ -1132,9 +1133,9 @@ window.__boot = function () {
           <span><b>Terms of service</b><span>The terms for using ${a.name}</span></span>
           <span class="ex-icon go" aria-hidden="true" data-icon="arrow_forward"></span>
         </a>
-        <a class="legal-card" href=${'mailto:' + EMAIL + '?subject=' + encodeURIComponent(a.name)}>
+        <a class="legal-card" href=${'mailto:' + APP_EMAIL + '?subject=' + encodeURIComponent(a.name)}>
           <span class="ex-icon" aria-hidden="true" data-icon="support_agent"></span>
-          <span><b>Support</b><span>${EMAIL}</span></span>
+          <span><b>Support</b><span>${APP_EMAIL}</span></span>
           <span class="ex-icon go" aria-hidden="true" data-icon="arrow_outward"></span>
         </a>
       </section>
@@ -1396,13 +1397,19 @@ window.__boot = function () {
 
   const LEGAL_DATE = '6 November 2026';
   const DEV = 'Dinoy Raj';
+  // The developer name on the Google Play account. Play rejects a policy that does not name the developer and app as the store listing does.
+  const PLAY_DEV = 'dinoo';
+  const PUBLISHER = `${DEV}, the developer “${PLAY_DEV}” on Google Play`;
+  // An app's Play package name, from its Google Play link, or '' if it has none.
+  const playPkg = a => ((a.links || []).find(([l]) => l === 'Google Play') || [, ''])[1].split('id=')[1] || '';
+  const appRef = a => { const pkg = playPkg(a); return `${a.name} (“the app”${pkg ? `, package ${pkg}` : ''})`; };
 
   // Each doc is a list of [heading, ...blocks]; a block is a paragraph string or an array (a bullet list).
   function privacyDoc(a) {
     if (PRIVACY[a.id]) return PRIVACY[a.id].sections;
     const perms = a.perms || [];
     return [
-      ['Overview', `This privacy policy explains how ${a.name} (“the app”), developed by ${DEV} (“I”, “me”), handles your information. In short: the app is built to work on your phone, and I do not collect, sell or share your personal data.`],
+      ['Overview', `This privacy policy explains how ${appRef(a)}, published by ${PUBLISHER} (“I”, “me”), handles your information. In short: the app is built to work on your phone, and I do not collect, sell or share your personal data.`],
       ['Information the app collects', 'The app does not ask you to create an account and does not collect personal information such as your name, email address or contacts. I do not run analytics, advertising or tracking SDKs in the app.', a.net],
       ['Permissions', perms.length ? 'The app asks only for the permissions its features need. Optional permissions are requested only when you turn on the feature that uses them, and you can revoke any of them in Android settings.' : 'The app does not request any special permissions.',
         ...(perms.length ? [perms.map(([p, why]) => p + ': ' + why + '.')] : [])],
@@ -1411,7 +1418,7 @@ window.__boot = function () {
       ['Third-party services', ['Google Play, which distributes the app and may collect information as described in Google\'s privacy policy.', ...(a.id === 'launcher' ? ['A weather service, which receives your approximate location only if you turn on the weather widget.'] : []), ...(a.id === 'nano' ? ['Google AICore, the Android system service that provides and updates the Gemini Nano model on your device.'] : [])]],
       ['Children', 'The app is not directed at children under 13, and I do not knowingly collect information from children.'],
       ['Changes to this policy', 'If this policy changes, the new version will be posted on this page with a new effective date. Significant changes will also be noted in the app\'s release notes.'],
-      ['Contact', `Questions about this policy or your data? Write to ${EMAIL}.`],
+      ['Contact', `Questions about this policy or your data? Write to ${DEV} (Google Play developer “${PLAY_DEV}”) at ${APP_EMAIL}.`],
     ];
   }
 
@@ -1421,7 +1428,7 @@ window.__boot = function () {
   const PRIVACY = {
     chain: {
       date: '28 November 2026',
-      intro: `This Privacy Policy explains how Chain Reaction (the “Game”), published on Google Play by ${DEV} (“we”, “us”, “our”), handles information. In short: the Game runs on your device, needs no account, and has no ads, analytics or tracking. We do not collect, sell or share your personal data.`,
+      intro: `This Privacy Policy explains how Chain Reaction (the “Game”), published on Google Play by ${DEV} (the developer “${PLAY_DEV}”, “we”, “us”, “our”), handles information. In short: the Game runs on your device, needs no account, and has no ads, analytics or tracking. We do not collect, sell or share your personal data.`,
       sections: [
         ['Information stored on your device', 'The Game stores the following locally on your device:', ['the match in progress, so you can continue it later;', 'the player names you enter;', 'your settings, such as the selected theme, sound, vibration and whether you have finished the tutorial;', 'a cached list of the premium themes you own.'], 'We never receive this data. It does not leave your device except through Android backup (Section 3), which you control.'],
         ['We do not collect', ['No account, sign-in, name, email address or phone number.', 'No analytics, crash reporting, advertising SDKs or advertising IDs.', 'No location, contacts, photos, camera, microphone or files.', 'No selling or sharing of personal data with advertisers or data brokers.'], 'Player names are only labels for the turn banner and scores. They stay on your device.'],
@@ -1433,12 +1440,12 @@ window.__boot = function () {
         ['Children', 'The Game is suitable for a general audience but is not directed at children under 13 (or the minimum age in your country). We do not knowingly collect personal information from anyone, including children. Purchases are made through Google Play, where parents can set up purchase approval with Google Family Link.'],
         ['Your rights', 'Depending on where you live (for example under the GDPR in the EEA or UK, the CCPA/CPRA in California, or India\'s DPDP Act), you may have rights to access, correct, delete or restrict the processing of your personal data. Because we do not hold any of your data, these requests can be handled directly on your device as described in Section 6. For anything else, contact us and we will help. You may also have the right to complain to your local data protection authority.'],
         ['Changes to this policy', 'If this policy changes, we will post the new version on this page and update the effective date. Significant changes will also be noted in the Game\'s release notes.'],
-        ['Contact', `Questions about this policy or your data? Write to ${EMAIL}.`],
+        ['Contact', `Questions about this policy or your data? Write to ${DEV} (Google Play developer “${PLAY_DEV}”) at ${APP_EMAIL}.`],
       ],
     },
     habits: {
       date: '9 November 2026',
-      intro: `This Privacy Policy explains how Habbit Tracker (the “App”), published by ${DEV} (“we”, “us”, “our”), handles information. In short: your habit data stays on your device. We do not collect it, we do not sell it, and the App has no ads, analytics or tracking.`,
+      intro: `This Privacy Policy explains how Habbit Tracker (the “App”), published on Google Play by ${DEV} (the developer “${PLAY_DEV}”, “we”, “us”, “our”), handles information. In short: your habit data stays on your device. We do not collect it, we do not sell it, and the App has no ads, analytics or tracking.`,
       sections: [
         ['Information stored on your device', 'The App stores the following locally on your device:', ['habits you create (name, icon or emoji, colour, category, type, targets and goals);', 'your logs, streaks, notes and reminder schedules;', 'your settings, such as theme, sounds, haptics, widgets, the notification and the island.'], 'We never receive this data. It does not leave your device except through Android backup (Section 3), which you control.'],
         ['We do not collect', ['No account, name, email address or phone number is needed.', 'No analytics, crash reporting, advertising SDKs or advertising IDs.', 'No location, contacts, photos, camera, microphone or files.', 'No selling or sharing of personal data with advertisers or data brokers.']],
@@ -1457,7 +1464,7 @@ window.__boot = function () {
         ['Children', 'The App is not directed at children under 13 (or the minimum age in your country), and we do not knowingly collect personal information from children.'],
         ['Your rights', 'Depending on where you live (for example under the GDPR in the EEA or UK, the CCPA/CPRA in California, or India\'s DPDP Act), you may have rights to access, correct, delete or restrict the processing of your personal data, or to object to it. Because we do not hold your habit data, most requests can be handled directly on your device. For anything relating to purchase data, contact us and we will help. You may also have the right to complain to your local data protection authority.'],
         ['Changes to this policy', 'We may update this policy, for example if the App\'s features change. We will post the new version on this page and update the effective date. For significant changes, we will give notice in the App where practical.'],
-        ['Contact', `${DEV}. Email: ${EMAIL}.`],
+        ['Contact', `${DEV}. Email: ${APP_EMAIL}.`],
       ],
     },
   };
@@ -1466,7 +1473,7 @@ window.__boot = function () {
   const TERMS = {
     habits: {
       date: '9 November 2026',
-      intro: `These Terms of Service (“Terms”) govern your use of the Habbit Tracker mobile application (the “App”), published on Google Play by ${DEV} (“we”, “us”, “our”). By downloading or using the App, you agree to these Terms. If you do not agree, do not use the App.`,
+      intro: `These Terms of Service (“Terms”) govern your use of the Habbit Tracker mobile application (the “App”), published on Google Play by ${DEV} (the developer “${PLAY_DEV}”, “we”, “us”, “our”). By downloading or using the App, you agree to these Terms. If you do not agree, do not use the App.`,
       sections: [
         ['The App', 'Habbit Tracker lets you create habits, log progress, view streaks and statistics, set reminders, and show your habits on home-screen widgets, a pinned notification and an on-screen overlay (“dynamic island”). Core habit tracking is free. Some features are available only with a paid subscription (“Habit Pro”).'],
         ['Eligibility', 'You must be old enough to accept a binding agreement where you live, or have permission from a parent or guardian. If you use the App on behalf of an organisation, you confirm that you have authority to accept these Terms for it.'],
@@ -1491,11 +1498,11 @@ window.__boot = function () {
         ['Changes to these Terms', 'We may update these Terms from time to time. We will post the new version on this page and update the effective date. For significant changes, we will give reasonable notice where practical, for example in the App. If you keep using the App after the changes take effect, you accept the updated Terms.'],
         ['Governing law', 'These Terms are governed by the laws of India, without regard to its conflict-of-law rules. Disputes are subject to the courts of India. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live, and you may bring proceedings there.'],
         ['Third parties', 'Purchases are handled by Google Play under Google\'s own terms. Subscription status is managed through RevenueCat. Google is not responsible for the App or for these Terms.'],
-        ['Contact', `${DEV}. Email: ${EMAIL}.`],
+        ['Contact', `${DEV}. Email: ${APP_EMAIL}.`],
       ],
     },
     nano: {
-      intro: `These Terms of Service (“Terms”) govern your use of the Nano Prompt Ground Android app (the “App”), published on Google Play by ${DEV} (“we”, “us”). By downloading, installing or using the App you agree to these Terms. If you do not agree, do not use the App.`,
+      intro: `These Terms of Service (“Terms”) govern your use of the Nano Prompt Ground Android app (the “App”), published on Google Play by ${DEV} (the developer “${PLAY_DEV}”, “we”, “us”). By downloading, installing or using the App you agree to these Terms. If you do not agree, do not use the App.`,
       sections: [
         ['What the App does', 'The App lets you experiment with Gemini Nano, Google\'s on-device generative AI model, through the ML Kit GenAI Prompt API and Android AICore. Prompts are processed locally on your device. The App does not send your prompts or responses to us or to any server operated by us.'],
         ['Eligibility and licence', 'You must be old enough to accept these Terms where you live, or have permission from a parent or guardian. We grant you a personal, non-exclusive, non-transferable, revocable licence to use the App on devices you own or control, in line with the Google Play Terms of Service. The App\'s source code is available under the Apache License 2.0, which governs your rights to that code.'],
@@ -1524,7 +1531,7 @@ window.__boot = function () {
   function termsDoc(a) {
     if (TERMS[a.id]) return TERMS[a.id].sections;
     return [
-      ['Agreement', `These terms govern your use of ${a.name} (“the app”), developed by ${DEV} (“I”, “me”). By downloading or using the app you agree to them. If you do not agree, please do not use the app.`],
+      ['Agreement', `These terms govern your use of ${appRef(a)}, published by ${PUBLISHER} (“I”, “me”). By downloading or using the app you agree to them. If you do not agree, please do not use the app.`],
       ['Licence', `I grant you a personal, non-exclusive, non-transferable and revocable licence to use the app on Android devices you own or control, for personal, non-commercial purposes, in line with these terms and the Google Play Terms of Service.`],
       ['Acceptable use', 'When using the app you agree not to:', ['copy, modify, redistribute, sell or rent the app, except as allowed by an open-source licence that covers its source code;', 'reverse engineer or attempt to extract the source code, except where the law allows it;', 'use the app for anything unlawful or to harm others.']],
       ['Your content', 'Anything you create or save in the app belongs to you and stays on your device. You are responsible for keeping your own backups.'],
@@ -1536,7 +1543,7 @@ window.__boot = function () {
       ['Termination', 'You can stop using the app at any time by uninstalling it. Your licence ends automatically if you break these terms.'],
       ['Governing law', 'These terms are governed by the laws of India, without regard to its conflict of law rules.'],
       ['Changes to these terms', 'If these terms change, the new version will be posted on this page with a new effective date. Continuing to use the app after a change means you accept the new terms.'],
-      ['Contact', `Questions about these terms? Write to ${EMAIL}.`],
+      ['Contact', `Questions about these terms? Write to ${APP_EMAIL}.`],
     ];
   }
 
