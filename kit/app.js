@@ -4,6 +4,7 @@ window.__boot = function () {
   const E = window.Expressive;
   const NAME = 'Dinoy';
   const EMAIL = 'dinoykraj@gmail.com';
+  const APP_EMAIL = 'contact.dino.app@gmail.com'; // the developer email on the Google Play listings: app support and legal pages
 
   const SERVICES = [
     { name: 'Android Apps', shape: 'cookie9', icon: 'android', tone: 'primary-container', tags: ['Kotlin', 'Jetpack Compose', 'Play Store release'] },
@@ -1132,9 +1133,9 @@ window.__boot = function () {
           <span><b>Terms of service</b><span>The terms for using ${a.name}</span></span>
           <span class="ex-icon go" aria-hidden="true" data-icon="arrow_forward"></span>
         </a>
-        <a class="legal-card" href=${'mailto:' + EMAIL + '?subject=' + encodeURIComponent(a.name)}>
+        <a class="legal-card" href=${'mailto:' + APP_EMAIL + '?subject=' + encodeURIComponent(a.name)}>
           <span class="ex-icon" aria-hidden="true" data-icon="support_agent"></span>
-          <span><b>Support</b><span>${EMAIL}</span></span>
+          <span><b>Support</b><span>${APP_EMAIL}</span></span>
           <span class="ex-icon go" aria-hidden="true" data-icon="arrow_outward"></span>
         </a>
       </section>
@@ -1417,7 +1418,7 @@ window.__boot = function () {
       ['Third-party services', ['Google Play, which distributes the app and may collect information as described in Google\'s privacy policy.', ...(a.id === 'launcher' ? ['A weather service, which receives your approximate location only if you turn on the weather widget.'] : []), ...(a.id === 'nano' ? ['Google AICore, the Android system service that provides and updates the Gemini Nano model on your device.'] : [])]],
       ['Children', 'The app is not directed at children under 13, and I do not knowingly collect information from children.'],
       ['Changes to this policy', 'If this policy changes, the new version will be posted on this page with a new effective date. Significant changes will also be noted in the app\'s release notes.'],
-      ['Contact', `Questions about this policy or your data? Write to ${DEV} (Google Play developer “${PLAY_DEV}”) at ${EMAIL}.`],
+      ['Contact', `Questions about this policy or your data? Write to ${DEV} (Google Play developer “${PLAY_DEV}”) at ${APP_EMAIL}.`],
     ];
   }
 
@@ -1439,7 +1440,7 @@ window.__boot = function () {
         ['Children', 'The Game is suitable for a general audience but is not directed at children under 13 (or the minimum age in your country). We do not knowingly collect personal information from anyone, including children. Purchases are made through Google Play, where parents can set up purchase approval with Google Family Link.'],
         ['Your rights', 'Depending on where you live (for example under the GDPR in the EEA or UK, the CCPA/CPRA in California, or India\'s DPDP Act), you may have rights to access, correct, delete or restrict the processing of your personal data. Because we do not hold any of your data, these requests can be handled directly on your device as described in Section 6. For anything else, contact us and we will help. You may also have the right to complain to your local data protection authority.'],
         ['Changes to this policy', 'If this policy changes, we will post the new version on this page and update the effective date. Significant changes will also be noted in the Game\'s release notes.'],
-        ['Contact', `Questions about this policy or your data? Write to ${DEV} (Google Play developer “${PLAY_DEV}”) at ${EMAIL}.`],
+        ['Contact', `Questions about this policy or your data? Write to ${DEV} (Google Play developer “${PLAY_DEV}”) at ${APP_EMAIL}.`],
       ],
     },
     habits: {
@@ -1463,7 +1464,7 @@ window.__boot = function () {
         ['Children', 'The App is not directed at children under 13 (or the minimum age in your country), and we do not knowingly collect personal information from children.'],
         ['Your rights', 'Depending on where you live (for example under the GDPR in the EEA or UK, the CCPA/CPRA in California, or India\'s DPDP Act), you may have rights to access, correct, delete or restrict the processing of your personal data, or to object to it. Because we do not hold your habit data, most requests can be handled directly on your device. For anything relating to purchase data, contact us and we will help. You may also have the right to complain to your local data protection authority.'],
         ['Changes to this policy', 'We may update this policy, for example if the App\'s features change. We will post the new version on this page and update the effective date. For significant changes, we will give notice in the App where practical.'],
-        ['Contact', `${DEV}. Email: ${EMAIL}.`],
+        ['Contact', `${DEV}. Email: ${APP_EMAIL}.`],
       ],
     },
   };
@@ -1497,7 +1498,7 @@ window.__boot = function () {
         ['Changes to these Terms', 'We may update these Terms from time to time. We will post the new version on this page and update the effective date. For significant changes, we will give reasonable notice where practical, for example in the App. If you keep using the App after the changes take effect, you accept the updated Terms.'],
         ['Governing law', 'These Terms are governed by the laws of India, without regard to its conflict-of-law rules. Disputes are subject to the courts of India. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live, and you may bring proceedings there.'],
         ['Third parties', 'Purchases are handled by Google Play under Google\'s own terms. Subscription status is managed through RevenueCat. Google is not responsible for the App or for these Terms.'],
-        ['Contact', `${DEV}. Email: ${EMAIL}.`],
+        ['Contact', `${DEV}. Email: ${APP_EMAIL}.`],
       ],
     },
     nano: {
@@ -1542,7 +1543,7 @@ window.__boot = function () {
       ['Termination', 'You can stop using the app at any time by uninstalling it. Your licence ends automatically if you break these terms.'],
       ['Governing law', 'These terms are governed by the laws of India, without regard to its conflict of law rules.'],
       ['Changes to these terms', 'If these terms change, the new version will be posted on this page with a new effective date. Continuing to use the app after a change means you accept the new terms.'],
-      ['Contact', `Questions about these terms? Write to ${EMAIL}.`],
+      ['Contact', `Questions about these terms? Write to ${APP_EMAIL}.`],
     ];
   }
 
