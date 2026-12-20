@@ -102,8 +102,8 @@ window.__boot = function () {
         ['timer', 'Focus tools built in', 'A to-do list, a focus timer, habits and today\'s meetings, right on the home screen.'],
         ['block', 'No ads', 'No ads and no tracking SDKs. The launcher is there to help you use your phone less, not to keep you on it.'],
       ],
-      perms: [['See installed apps', 'to list the apps you can pin and search'], ['Usage access (optional)', 'for the screen time widget'], ['Notification access (optional)', 'for the now playing widget'], ['Location (optional)', 'for the weather widget'], ['Calendar (optional)', 'to show today\'s meetings']],
-      net: 'If you turn on the weather widget, your approximate location is sent to a weather service to fetch the forecast. Everything else stays on your phone.',
+      perms: [['See installed apps', 'to list the apps you can pin and search'], ['Usage access (optional)', 'for screen time and app timers'], ['Notification access (optional)', 'for the now playing widget and the notification blocker'], ['Calendar (optional)', 'to show today\'s meetings'], ['Health Connect, steps and sleep (optional, read only)', 'to show today\'s steps and last night\'s sleep on the Focus summary']],
+      net: 'If you place a weather widget, the place name you typed is sent to Open-Meteo to fetch the forecast; the app never asks for your location. Steps and sleep from Health Connect are read live, shown only on your phone and never stored or sent. Everything else stays on your phone.',
       // Links from the launcher's Linktree (linktr.ee/simple.launcher). cards: [href, icon, title, subtitle, tone]; social: [label, href].
       community: {
         intro: 'See what is coming next, talk to other people who use the launcher, and follow its design.',
@@ -1426,6 +1426,51 @@ window.__boot = function () {
 
   /* App-specific privacy policies that replace the shared template. intro sits above the numbered sections; date overrides LEGAL_DATE. */
   const PRIVACY = {
+    launcher: {
+      date: '20 December 2026',
+      intro: `This Privacy Policy explains how Simple Minimalist Launcher (the “App”, package com.dino.simple), published on Google Play by ${DEV} (the developer “${PLAY_DEV}”, “we”, “us”, “our”), accesses, uses, stores and deletes information. In short: the App runs on your phone, needs no account, and has no ads, analytics or tracking. We do not sell or share your personal data, and we do not run a server that collects it.`,
+      sections: [
+        ['Health data (Health Connect)', 'The Focus summary can show your steps and sleep. If you choose to connect it, the App uses Android Health Connect to read two values:', ['Steps: today\'s total step count (read permission for steps).', 'Sleep: the total length of last night\'s sleep (read permission for sleep sessions).'], 'How this data is accessed and used:', [
+          'Access is requested only when you tap “connect” on the Focus summary. Nothing is read before you grant permission in the Health Connect screen.',
+          'The App only reads from Health Connect. It never writes, changes or deletes any health data.',
+          'The two values are used only to show them to you on the Focus summary on your device.',
+          'They are read live each time the summary is shown, held in memory only while they are on screen, and then discarded. They are never saved to the App\'s storage, included in backups, or sent off your device.',
+          'Health data is never shared with or sold to anyone, never used for advertising, and never used to decide creditworthiness or for any purpose other than showing it to you.',
+          'You can withdraw access at any time in Health Connect (Settings › Apps › Health Connect › App permissions › Simple Minimalist Launcher). The rest of the App keeps working without it.',
+        ], 'The use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements.'],
+        ['Permissions and on-device data', 'The App asks only for the permissions its features need. Optional permissions are requested only when you turn on the feature that uses them, and you can revoke any of them in Android settings. What each one is for:', [
+          'See installed apps: to list the apps you can pin, search and open.',
+          'Usage access (optional): for screen time, app timers and the screen time widgets. Usage figures are calculated and kept on your device.',
+          'Notification access (optional): for the now playing widget, the notification blocker and notification counts. Notifications are processed on your device and are not stored or sent anywhere.',
+          'Accessibility service (optional): only for the features you turn on that need it, such as locking the screen with a gesture and the reel blocker. It does not read your messages or passwords, does not collect personal data, and nothing it observes is stored or sent off your device. You can turn it off in Settings › Accessibility.',
+          'Calendar (optional, read only): to show today\'s meetings on the home screen.',
+          'Bluetooth connect (optional): to show when a Bluetooth device connects, and its name, in the dynamic island.',
+          'Network state: to show connection type and speed in device widgets, and to avoid weather requests when you are offline.',
+          'Post notifications (optional): for reminders you create for habits, countdowns, meetings and tasks.',
+          'Do Not Disturb, system settings and wallpaper: for quick-settings toggles and setting your wallpaper, only when you use them.',
+          'Health Connect, steps and sleep (optional, read only): see Section 1.',
+        ], 'Things you create in the App, such as pinned apps, layouts, themes, notes, to-dos, habits, focus sessions, widget settings and preferences, are stored locally on your device. We never receive them.'],
+        ['Data that leaves your device', 'The App sends data only to these services:', [
+          'Weather (Open-Meteo): if you place a weather widget, the App sends the place name you typed, or the coordinates it resolved to, to Open-Meteo (https://open-meteo.com) to fetch the forecast, at most once every 15 minutes and only while a weather widget is on your home screen. The App never requests your device location. No account or identifier is sent.',
+          'Purchases (Google Play Billing and RevenueCat): if you buy a subscription, Google Play handles the purchase and your payment details. The App uses RevenueCat (https://www.revenuecat.com/privacy) to confirm subscription status; RevenueCat receives purchase information and an anonymous app user ID. We never receive your payment details.',
+          'App updates (Google Play): the App uses Google Play\'s in-app update service to tell you when a new version is available.',
+          'Sharing you start: when you share a layout file or a Focus card, it goes only to the app you choose.',
+        ], 'The App contains no advertising, analytics or crash-reporting SDKs, and we do not sell or rent any data.'],
+        ['Data retention and deletion', [
+          'Health data (steps and sleep): not retained. It is read live, held in memory only while shown, and discarded right after.',
+          'App data on your device (settings, layouts, notes, habits, focus history and the like): kept on your device until you delete it in the App, clear the App\'s data (Settings › Apps › Simple Minimalist Launcher › Storage › Clear data), or uninstall the App, which deletes all of it.',
+          `Device backup: if Android backup is on, Android may include the App's local settings in your own Google account backup, under Google's control and Privacy Policy (${GOOGLE_PRIVACY}). Health data is never part of it, because it is never stored.`,
+          'Weather requests: the App keeps no record of them. Open-Meteo handles requests under its own terms and privacy policy (https://open-meteo.com/en/terms).',
+          'Purchase records: kept by Google Play and RevenueCat for as long as needed to manage your subscription and as required by law, under their own policies. To ask for RevenueCat records linked to your anonymous ID to be deleted, contact us.',
+          'Developer servers: we do not run a server that collects your personal data, so we hold nothing about you to retain or delete. If you email us, we keep that email only as long as needed to answer you, and delete it on request.',
+        ]],
+        ['Security', 'Your data stays in the App\'s private storage on your device, protected by Android\'s app sandbox and your device\'s own security, such as your screen lock and encryption. Network requests use encrypted (HTTPS) connections.'],
+        ['Children', 'The App is not directed at children under 13 (or the minimum age in your country), and we do not knowingly collect personal information from children.'],
+        ['Your choices and rights', 'Every optional permission above can be granted or revoked at any time in Android settings, and the App keeps working without it. You can remove all App data at any time by clearing its storage or uninstalling it. Depending on where you live (for example under the GDPR, the CCPA/CPRA or India\'s DPDP Act), you may have rights to access, correct or delete your personal data. Because we hold none of it, most requests can be handled on your device; for purchase data, contact us and we will help.'],
+        ['Changes to this policy', 'If this policy changes, we will post the new version on this page and update the effective date. Significant changes will also be noted in the App\'s release notes.'],
+        ['Contact', `Questions or requests about privacy? Write to ${DEV} (Google Play developer “${PLAY_DEV}”) at ${APP_EMAIL}.`],
+      ],
+    },
     chain: {
       date: '28 November 2026',
       intro: `This Privacy Policy explains how Chain Reaction (the “Game”), published on Google Play by ${DEV} (the developer “${PLAY_DEV}”, “we”, “us”, “our”), handles information. In short: the Game runs on your device, needs no account, and has no ads, analytics or tracking. We do not collect, sell or share your personal data.`,
